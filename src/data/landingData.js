@@ -4,7 +4,6 @@ export const NAV_LINKS = [
   { label: "Curriculum", href: "#curriculum" },
   { label: "Learning Activities", href: "#activities" },
   { label: "For Parents", href: "#why-choose-us" },
-  { label: "Testing", href: "#why-choose-us" },
 ];
 
 export const PHASES = [
