@@ -36,7 +36,7 @@ export default function ConceptsSection() {
           {CONCEPTS.map((concept, idx) => (
             <motion.article
               key={concept.id}
-              className="flex flex-col justify-between p-6 max-[720px]:p-5 min-h-[165px] max-[720px]:min-h-0 border-r border-b border-border-brand [&:nth-child(3n)]:border-r-0 max-[960px]:[&:nth-child(3n)]:border-r max-[960px]:[&:nth-child(2n)]:border-r-0 max-[720px]:!border-r-0 [&:nth-last-child(-n+3)]:border-b-0 max-[960px]:[&:nth-last-child(-n+3)]:border-b max-[960px]:last:border-b-0 transition-[background-color,box-shadow] duration-200 hover:bg-[#f8fbff] hover:shadow-[inset_0_0_0_1px_rgba(3,121,232,0.12)]"
+              className="flex flex-col justify-between p-6 max-[720px]:p-5 max-[480px]:p-4 min-h-[180px] max-[960px]:min-h-[168px] max-[720px]:min-h-0 border-r border-b border-border-brand [&:nth-child(3n)]:border-r-0 max-[960px]:[&:nth-child(3n)]:border-r max-[960px]:[&:nth-child(2n)]:border-r-0 max-[720px]:!border-r-0 [&:nth-last-child(-n+3)]:border-b-0 max-[960px]:[&:nth-last-child(-n+3)]:border-b max-[960px]:last:border-b-0 transition-[background-color,box-shadow] duration-200 hover:bg-[#f8fbff] hover:shadow-[inset_0_0_0_1px_rgba(3,121,232,0.12)]"
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
@@ -51,7 +51,7 @@ export default function ConceptsSection() {
                 <span className="text-[16px] font-bold text-brand-blue">
                   {concept.id}
                 </span>
-                <div className="flex items-center justify-end w-[112px] h-[64px] max-[720px]:w-[88px] max-[720px]:h-[54px]">
+                <div className="flex items-center justify-end w-[172px] h-[104px] max-[1080px]:w-[150px] max-[1080px]:h-[90px] max-[960px]:w-[152px] max-[960px]:h-[92px] max-[720px]:w-[128px] max-[720px]:h-[78px] max-[480px]:w-[104px] max-[480px]:h-[64px]">
                   <ConceptIcon iconKey={concept.iconKey} />
                 </div>
               </div>

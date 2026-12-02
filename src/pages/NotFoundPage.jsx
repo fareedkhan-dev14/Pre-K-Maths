@@ -18,7 +18,7 @@ export default function NotFoundPage() {
       />
       <AnimatedText
         as="p"
-        className="text-text-muted text-[1.05rem] mb-8"
+        className="font-helvetica font-normal text-text-muted text-[1.05rem] mb-8"
         immediate
         text="The page you are looking for does not exist."
         delay={0.12}

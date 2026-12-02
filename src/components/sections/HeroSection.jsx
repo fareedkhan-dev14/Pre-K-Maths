@@ -133,13 +133,13 @@ export default function HeroSection() {
               ]}
             />
             <motion.p
-              className="text-[1.05rem] text-text-muted mb-8"
+              className="font-helvetica text-[1.05rem] font-normal text-text-muted mb-8"
               variants={fadeInUp}
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.42, duration: 0.9, ease: EASE_OUT }}
             >
-              Playful math for preschoolers aged <strong>3–5</strong>.
+              Playful math for preschoolers aged <strong>3 – 5</strong>.
             </motion.p>
             <motion.div
               variants={fadeInUp}

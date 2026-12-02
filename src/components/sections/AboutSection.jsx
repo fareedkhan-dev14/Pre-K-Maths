@@ -12,12 +12,12 @@ export default function AboutSection() {
             <AnimatedImage
               src={aboutImg1}
               alt="Happy preschooler surrounded by colorful numbers and math shapes"
-              className="w-full max-w-[460px] mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
+              className="w-full max-w-[380px] max-[960px]:max-w-[340px] max-[480px]:max-w-[280px] aspect-square mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
             />
           </Parallax>
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-[460px] max-[960px]:max-w-full w-full ml-auto max-[960px]:ml-0">
           <motion.span
             className="inline-block font-rounded text-[16px] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
             variants={fadeInUp}
@@ -35,7 +35,7 @@ export default function AboutSection() {
           />
           <AnimatedText
             as="p"
-            className="text-text-muted text-base max-w-[460px] max-[960px]:max-w-full"
+            className="font-helvetica font-normal text-text-muted text-base max-w-[460px] max-[960px]:max-w-full"
             text="A joyful, play-first math adventure that builds early number sense, confidence, and curiosity through interactive games and guided exploration."
             stagger={0.022}
             delay={0.08}

@@ -94,12 +94,12 @@ export default function ActivitiesSection() {
               <AnimatedImage
                 src={learningActivitiesImg}
                 alt="Two smiling children building a colorful tower of math blocks"
-                className="w-full max-w-[460px] mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
+                className="w-full max-w-[380px] max-[960px]:max-w-[340px] max-[480px]:max-w-[280px] aspect-square mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
               />
             </Parallax>
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 max-w-[460px] max-[960px]:max-w-full w-full ml-auto max-[960px]:ml-0">
             <motion.span
               className="inline-block font-rounded text-[16px] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
               variants={fadeInUp}
@@ -116,8 +116,8 @@ export default function ActivitiesSection() {
             />
             <AnimatedText
               as="p"
-              className="text-text-muted text-base max-w-[460px] max-[960px]:max-w-full"
-              text="Engaging, hands-on activities designed to make every math moment playful, visual, and memorable for young learners."
+              className="font-helvetica font-normal text-text-muted text-base max-w-[460px] max-[960px]:max-w-full"
+              text="Look, count, match and choose — with friendly feedback after every answer."
               stagger={0.022}
               delay={0.08}
             />
@@ -125,7 +125,7 @@ export default function ActivitiesSection() {
         </div>
 
         <div className="grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10">
-          <div className="flex flex-col max-w-[420px] max-[960px]:max-w-full w-full font-helvetica">
+          <div className="flex flex-col max-w-[340px] max-[960px]:max-w-full w-full font-helvetica">
             {ACTIVITY_FEATURES.map((item, idx) => (
               <motion.div
                 key={item.num}

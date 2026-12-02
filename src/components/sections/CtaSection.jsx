@@ -35,7 +35,7 @@ export default function CtaSection() {
           />
           <AnimatedText
             as="p"
-            className="text-text-muted text-base max-w-[460px] max-[960px]:max-w-full mb-7"
+            className="font-helvetica font-normal text-text-muted text-base max-w-[460px] max-[960px]:max-w-full mb-7"
             text="Be a part of a joyful, stress-free early math journey."
             stagger={0.025}
             delay={0.1}
@@ -55,7 +55,7 @@ export default function CtaSection() {
             <AnimatedImage
               src={threeKidsImg}
               alt="Three smiling children playing with math blocks and an abacus"
-              className="w-full max-w-[460px] mx-0 ml-auto max-[960px]:mx-auto rounded-3xl object-contain"
+              className="w-full max-w-[380px] max-[960px]:max-w-[340px] max-[480px]:max-w-[280px] aspect-square mx-0 ml-auto max-[960px]:mx-auto rounded-3xl object-contain"
             />
           </Parallax>
         </div>

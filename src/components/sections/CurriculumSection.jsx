@@ -56,7 +56,7 @@ export default function CurriculumSection() {
           />
           <AnimatedText
             as="p"
-            className="max-w-[620px] mx-auto text-text-muted text-[0.975rem]"
+            className="max-w-[620px] mx-auto font-helvetica font-normal text-text-muted text-[0.975rem]"
             text="A thoughtful, progressive learning path designed to build foundational math concepts step by step."
             stagger={0.022}
             delay={0.08}
@@ -89,13 +89,13 @@ export default function CurriculumSection() {
                     aria-pressed={isPhaseActive}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <span className="text-[1.45rem] font-extrabold text-[#f97316] leading-none mb-[0.2rem]">
+                    <span className="text-[1.75rem] font-extrabold text-[#f97316] leading-none mb-[0.2rem]">
                       {phase.id}
                     </span>
-                    <strong className="block text-[0.9rem] text-navy">
+                    <strong className="block text-[1.05rem] text-navy">
                       {phase.title}
                     </strong>
-                    <span className="block text-[0.72rem] text-text-muted">
+                    <span className="block font-helvetica font-normal text-[0.85rem] text-text-muted">
                       {phase.range}
                     </span>
                   </motion.button>
@@ -202,7 +202,7 @@ export default function CurriculumSection() {
                   />
                 )}
                 <div className="relative z-[1]">
-                  <span className="block font-rounded text-[0.7rem] font-bold tracking-[0.07em] text-brand-blue mb-[0.2rem]">
+                  <span className="block font-rounded text-[0.7rem] font-normal tracking-[0.07em] text-brand-blue mb-[0.2rem]">
                     {weekDetails.phaseLabel}
                   </span>
                   <motion.h3
@@ -218,7 +218,7 @@ export default function CurriculumSection() {
 
               <div className="py-8 px-9 max-[480px]:p-5 bg-white">
                 <motion.h4
-                  className="text-[0.95rem] font-bold text-navy mb-4"
+                  className="font-helvetica text-[0.95rem] font-bold text-navy mb-4"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT }}
