@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 import StoreBadges from "../StoreBadges";
-import { AnimatedImage, AnimatedLines, Parallax } from "../ScrollReveal";
+import { AnimatedLines, Parallax } from "../ScrollReveal";
 import heroBanner1 from "../../assets/images/hero-banner1.png";
 import heroBanner2 from "../../assets/images/hero-banner2.png";
 import {
@@ -21,9 +21,21 @@ import {
 
 const LANGUAGES = ["English", "Spanish", "French", "Arabic"];
 
+const HERO_SLIDES = [
+  {
+    src: heroBanner1,
+    alt: "Child playing interactive Pre-K Math games on a tablet",
+  },
+  {
+    src: heroBanner2,
+    alt: "Pre-K Math mobile application preview on smartphone",
+  },
+];
+
 export default function HeroSection() {
   const [selectedLang, setSelectedLang] = useState("English");
   const [langOpen, setLangOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const dropdownRef = useRef(null);
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
@@ -47,6 +59,18 @@ export default function HeroSection() {
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const primarySlide = HERO_SLIDES[activeSlide];
+  const secondarySlide = HERO_SLIDES[(activeSlide + 1) % HERO_SLIDES.length];
+  const nextSlide = () =>
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
 
   return (
     <section
@@ -152,41 +176,47 @@ export default function HeroSection() {
           </div>
 
           <motion.div
-            className="grid grid-cols-[1.2fr_0.85fr] gap-5 max-[480px]:gap-3 items-center"
-            variants={staggerContainer(0.14, 0.15)}
-            initial="hidden"
-            animate="visible"
+            className="relative w-full aspect-[1.36/1]"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, ease: EASE_OUT }}
           >
-            <Parallax offset={14}>
-              <motion.div
-                className="aspect-[4/4.4] rounded-3xl max-[480px]:rounded-2xl overflow-hidden shadow-[0_18px_36px_-12px_rgba(11,44,85,0.16)] bg-white transition-shadow duration-250 hover:shadow-[0_24px_44px_-12px_rgba(11,44,85,0.22)] [&_img]:w-full [&_img]:h-full [&_img]:object-cover"
-                variants={scaleIn}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.22, ease: EASE_OUT }}
-              >
-                <AnimatedImage
-                  src={heroBanner1}
-                  alt="Child playing interactive Pre-K Math games on a tablet"
-                  immediate
-                  delay={0.12}
-                />
-              </motion.div>
-            </Parallax>
-            <Parallax offset={26}>
-              <motion.div
-                className="aspect-[3/3.8] rounded-3xl max-[480px]:rounded-2xl overflow-hidden shadow-[0_18px_36px_-12px_rgba(11,44,85,0.16)] bg-white transition-shadow duration-250 hover:shadow-[0_24px_44px_-12px_rgba(11,44,85,0.22)] [&_img]:w-full [&_img]:h-full [&_img]:object-cover"
-                variants={scaleIn}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.22, ease: EASE_OUT }}
-              >
-                <AnimatedImage
-                  src={heroBanner2}
-                  alt="Pre-K Math mobile application preview on smartphone"
-                  immediate
-                  delay={0.24}
-                />
-              </motion.div>
-            </Parallax>
+            {HERO_SLIDES.map((slide, idx) => {
+              const isFront = idx === activeSlide;
+
+              return (
+                <motion.div
+                  key={slide.src}
+                  className="absolute rounded-3xl max-[480px]:rounded-2xl overflow-hidden cursor-pointer will-change-transform"
+                  initial={false}
+                  animate={{
+                    left: isFront ? "0%" : "60%",
+                    top: isFront ? "0%" : "13.5%",
+                    width: isFront ? "55%" : "40%",
+                    height: isFront ? "100%" : "73%",
+                    scale: isFront ? 1 : 0.96,
+                    zIndex: isFront ? 2 : 1,
+                    boxShadow: isFront
+                      ? "0 22px 42px -12px rgba(11, 44, 85, 0.2)"
+                      : "0 14px 28px -12px rgba(11, 44, 85, 0.14)",
+                  }}
+                  whileHover={{ y: -4 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.3 : 1.05,
+                    ease: EASE_OUT,
+                    zIndex: { duration: 0 },
+                  }}
+                  onClick={nextSlide}
+                >
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    className="block w-full h-full object-cover select-none"
+                    draggable={false}
+                  />
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
       </div>
