@@ -11,11 +11,11 @@ import {
 
 export default function WhyChooseUsSection() {
   return (
-    <section id="why-choose-us" className="section section-ice">
-      <div className="container split-grid why-grid">
-        <div className="why-left">
+    <section id="why-choose-us" className="py-[5.5rem] max-[720px]:py-14 bg-ice">
+      <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4 grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10">
+        <div className="min-w-0">
           <motion.span
-            className="eyebrow"
+            className="inline-block font-rounded text-[16px] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
@@ -25,24 +25,24 @@ export default function WhyChooseUsSection() {
           </motion.span>
           <AnimatedText
             as="h2"
-            className="section-heading"
+            className="text-[clamp(1.85rem,4.3vw,3.3rem)] font-semibold leading-[1.12] text-navy mb-4 tracking-[-0.015em]"
             text="Growing Mathematical Confidence from the Very Beginning"
             stagger={0.038}
           />
-          <Parallax offset={18} className="why-illustration">
+          <Parallax offset={18} className="mt-8">
             <AnimatedImage
               src={chooseUsImg}
               alt="Children learning numbers with blocks and an abacus"
-              className="illustration-img"
+              className="w-full max-w-[460px] mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
             />
           </Parallax>
         </div>
 
-        <div className="why-list">
+        <div className="flex flex-col">
           {WHY_CHOOSE_ITEMS.map((item, idx) => (
             <motion.div
               key={item}
-              className="why-row"
+              className="flex items-center gap-4 py-[1.15rem] border-b border-[#d4e3f4] transition-[transform,border-color] duration-200 hover:translate-x-1 hover:border-b-[#a9c9ef]"
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={VIEWPORT_CONFIG}
@@ -53,7 +53,7 @@ export default function WhyChooseUsSection() {
               }}
             >
               <motion.span
-                className="why-badge"
+                className="inline-flex items-center justify-center text-gold shrink-0"
                 aria-hidden="true"
                 initial={{ scale: 0.6, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
@@ -64,9 +64,13 @@ export default function WhyChooseUsSection() {
                   ease: EASE_OUT,
                 }}
               >
-                <img src={starImg} alt="" className="why-star-img" />
+                <img
+                  src={starImg}
+                  alt=""
+                  className="w-[22px] h-[22px] object-contain"
+                />
               </motion.span>
-              <span className="why-text">{item}</span>
+              <span className="text-base font-semibold text-navy">{item}</span>
             </motion.div>
           ))}
         </div>

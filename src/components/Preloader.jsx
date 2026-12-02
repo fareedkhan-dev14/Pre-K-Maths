@@ -183,23 +183,33 @@ export default function Preloader() {
   return (
     <div
       ref={overlayRef}
-      className="preloader-overlay"
+      className="fixed inset-0 z-[9999] grid place-items-center p-6 overflow-hidden bg-white"
       role="status"
       aria-live="polite"
       aria-label="Loading Pre-K Math"
     >
-      <div className="preloader-content">
-        <div ref={logoWrapRef} className="preloader-logo-wrap">
+      <div className="flex flex-col items-center justify-center gap-6">
+        <div ref={logoWrapRef} className="opacity-0 will-change-[transform,opacity]">
           <img
             ref={logoRef}
             src={logoImg}
             alt="Pre-K Math"
-            className="preloader-logo"
+            className="w-[clamp(124px,26vw,188px)] h-auto object-contain select-none [-webkit-user-drag:none] will-change-transform"
           />
         </div>
-        <div ref={trackRef} className="preloader-track" aria-hidden="true">
-          <div ref={barRef} className="preloader-bar">
-            <span ref={shimmerRef} className="preloader-bar-shimmer" />
+        <div
+          ref={trackRef}
+          className="w-[clamp(140px,36vw,200px)] h-[3px] rounded-full bg-ice overflow-hidden opacity-0"
+          aria-hidden="true"
+        >
+          <div
+            ref={barRef}
+            className="relative w-full h-full rounded-full bg-brand-blue overflow-hidden origin-left scale-x-0 will-change-transform"
+          >
+            <span
+              ref={shimmerRef}
+              className="absolute inset-0 w-[45%] bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.55)_50%,transparent_100%)] will-change-transform"
+            />
           </div>
         </div>
       </div>

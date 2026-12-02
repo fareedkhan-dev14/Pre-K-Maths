@@ -16,38 +16,46 @@ const socialMotion = {
   transition: { duration: 0.18, ease: EASE_OUT },
 };
 
+const socialCircleClass =
+  'inline-flex items-center justify-center w-7 h-7 rounded-full bg-white text-navy transition-transform duration-150 hover:-translate-y-0.5';
+
+const footerLinkClass =
+  'inline-block transition-[color,transform] duration-[180ms] hover:text-white hover:translate-x-[3px]';
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
-      <div className="container">
+    <footer className="bg-navy text-[#cbd5e1] font-helvetica pt-16 pb-8">
+      <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4">
         <motion.div
-          className="footer-grid"
+          className="grid grid-cols-[1.65fr_0.9fr_0.9fr_1.25fr] max-[960px]:grid-cols-2 max-[720px]:grid-cols-1 gap-10 max-[720px]:gap-8 pb-11 border-b border-white/16"
           variants={staggerContainer(0.08)}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_CONFIG}
         >
-          <motion.div className="footer-brand-col" variants={staggerItem}>
+          <motion.div variants={staggerItem}>
             <AnimatedImage
               src={logoImg}
               alt="Pre-K Math Logo"
-              className="footer-logo-img"
+              className="h-10 w-auto object-contain"
             />
             <AnimatedText
               as="p"
-              className="footer-desc"
+              className="mt-4 text-[0.8125rem] font-normal leading-[1.55] text-[#cbd5e1] max-w-[285px]"
               text="A 28-week early math journey for preschoolers. A playful, structured start to foundational math for little learners."
               stagger={0.018}
             />
-            <div className="footer-social-wrap">
-              <span className="footer-social-label">Follow Us</span>
-              <div className="footer-socials">
+            <div className="mt-[1.35rem]">
+              <span className="block text-[0.9rem] font-bold text-white mb-[0.65rem]">
+                Follow Us
+              </span>
+              <div className="flex gap-[0.6rem]">
                 <motion.a
                   href="#home"
                   aria-label="Facebook"
-                  className="social-circle"
+                  className={socialCircleClass}
                   {...socialMotion}
                 >
                   <Facebook size={14} />
@@ -55,7 +63,7 @@ export default function Footer() {
                 <motion.a
                   href="#home"
                   aria-label="YouTube"
-                  className="social-circle"
+                  className={socialCircleClass}
                   {...socialMotion}
                 >
                   <Youtube size={14} />
@@ -63,7 +71,7 @@ export default function Footer() {
                 <motion.a
                   href="#home"
                   aria-label="Instagram"
-                  className="social-circle"
+                  className={socialCircleClass}
                   {...socialMotion}
                 >
                   <Instagram size={14} />
@@ -73,42 +81,57 @@ export default function Footer() {
           </motion.div>
 
           <motion.div variants={staggerItem}>
-            <motion.h3 className="footer-heading" variants={fadeInUp}>
+            <motion.h3
+              className="text-[0.95rem] font-bold text-white mb-4"
+              variants={fadeInUp}
+            >
               Explore
             </motion.h3>
-            <ul className="footer-links">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#curriculum">Curriculum</a></li>
-              <li><a href="#activities">Learning Activities</a></li>
+            <ul className="list-none flex flex-col gap-[0.7rem] text-[0.8125rem] font-normal text-[#e2e8f0]">
+              <li><a href="#home" className={footerLinkClass}>Home</a></li>
+              <li><a href="#about" className={footerLinkClass}>About</a></li>
+              <li><a href="#curriculum" className={footerLinkClass}>Curriculum</a></li>
+              <li><a href="#activities" className={footerLinkClass}>Learning Activities</a></li>
             </ul>
           </motion.div>
 
           <motion.div variants={staggerItem}>
-            <motion.h3 className="footer-heading" variants={fadeInUp}>
+            <motion.h3
+              className="text-[0.95rem] font-bold text-white mb-4"
+              variants={fadeInUp}
+            >
               Information
             </motion.h3>
-            <ul className="footer-links">
-              <li><a href="#why-choose-us">For Parents</a></li>
-              <li><a href="#curriculum">Parent Information</a></li>
+            <ul className="list-none flex flex-col gap-[0.7rem] text-[0.8125rem] font-normal text-[#e2e8f0]">
+              <li><a href="#why-choose-us" className={footerLinkClass}>For Parents</a></li>
+              <li><a href="#curriculum" className={footerLinkClass}>Parent Information</a></li>
             </ul>
           </motion.div>
 
           <motion.div variants={staggerItem}>
-            <motion.h3 className="footer-heading" variants={fadeInUp}>
+            <motion.h3
+              className="text-[0.95rem] font-bold text-white mb-4"
+              variants={fadeInUp}
+            >
               Support
             </motion.h3>
-            <ul className="footer-contact">
-              <li>
-                <span className="contact-icon"><Phone size={12} /></span>
+            <ul className="list-none flex flex-col gap-[0.7rem] text-[0.8125rem] font-normal text-[#e2e8f0]">
+              <li className="flex items-center gap-[0.65rem]">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-navy shrink-0">
+                  <Phone size={12} />
+                </span>
                 <span>+92 XXX XXXXXXX</span>
               </li>
-              <li>
-                <span className="contact-icon"><Mail size={12} /></span>
+              <li className="flex items-center gap-[0.65rem]">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-navy shrink-0">
+                  <Mail size={12} />
+                </span>
                 <span>support@yourdomain.com</span>
               </li>
-              <li>
-                <span className="contact-icon"><MapPin size={12} /></span>
+              <li className="flex items-center gap-[0.65rem]">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-navy shrink-0">
+                  <MapPin size={12} />
+                </span>
                 <span>123 westwood, happylives 23 CAS</span>
               </li>
             </ul>
@@ -116,7 +139,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div
-          className="footer-bottom"
+          className="flex items-center justify-between flex-wrap gap-4 pt-6 text-[0.78rem] font-normal text-[#94a3b8]"
           variants={fadeInUp}
           initial="hidden"
           whileInView="visible"

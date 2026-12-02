@@ -49,21 +49,25 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section id="home" className="hero-section" ref={sectionRef}>
+    <section
+      id="home"
+      className="relative bg-hero-bg pt-6 pb-20 max-[480px]:pb-14 overflow-hidden"
+      ref={sectionRef}
+    >
       <motion.div
-        className="hero-bg-shape"
+        className="absolute -top-[50px] -right-[45px] w-[clamp(180px,32vw,353px)] h-[clamp(180px,32vw,353px)] rounded-full bg-[#dfecfa] pointer-events-none"
         aria-hidden="true"
         style={{ y: shapeY }}
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.75, ease: EASE_OUT }}
       />
-      <div className="container">
-        <div className="hero-top-bar">
-          <div className="lang-dropdown" ref={dropdownRef}>
+      <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4">
+        <div className="flex justify-end mb-6">
+          <div className="relative" ref={dropdownRef}>
             <motion.button
               type="button"
-              className="lang-pill"
+              className="inline-flex items-center gap-[0.4rem] py-[0.35rem] px-[0.8rem] rounded-full border border-border-brand bg-white text-navy text-[0.8rem] font-semibold cursor-pointer transition-colors duration-150 hover:border-brand-blue"
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
@@ -72,13 +76,16 @@ export default function HeroSection() {
               transition={{ duration: 0.16, ease: EASE_OUT }}
             >
               <span>{selectedLang}</span>
-              <ChevronDown size={14} className={langOpen ? "is-rotated" : ""} />
+              <ChevronDown
+                size={14}
+                className={`transition-transform duration-150 ${langOpen ? "rotate-180" : ""}`}
+              />
             </motion.button>
 
             <AnimatePresence>
               {langOpen && (
                 <motion.ul
-                  className="lang-menu"
+                  className="absolute top-[calc(100%+0.4rem)] right-0 min-w-[140px] list-none bg-white border border-border-brand rounded-xl p-[0.35rem] shadow-[0_12px_24px_-8px_rgba(0,49,94,0.15)] z-20"
                   role="listbox"
                   aria-label="Select language"
                   variants={dropdownMenu}
@@ -90,8 +97,10 @@ export default function HeroSection() {
                     <li key={lang}>
                       <button
                         type="button"
-                        className={`lang-option ${
-                          selectedLang === lang ? "is-selected" : ""
+                        className={`flex items-center justify-between w-full py-[0.45rem] px-[0.65rem] border-0 rounded-lg bg-transparent text-[0.82rem] cursor-pointer text-left hover:bg-hero-bg ${
+                          selectedLang === lang
+                            ? "text-brand-blue font-semibold bg-[#eff6ff]"
+                            : "text-navy font-medium"
                         }`}
                         onClick={() => {
                           setSelectedLang(lang);
@@ -109,22 +118,22 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="hero-grid">
-          <div className="hero-content">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] max-[960px]:grid-cols-1 items-center gap-12 max-[960px]:gap-10 relative z-[1]">
+          <div className="min-w-0">
             <AnimatedLines
               as="h1"
-              className="hero-title"
+              className="text-[clamp(1.95rem,4.3vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-navy mb-[1.1rem]"
               stagger={0.16}
               lines={[
                 "Little Steps,",
-                <span key="accent" className="text-accent">
+                <span key="accent" className="text-brand-blue">
                   Big Math
                 </span>,
                 "Adventures!",
               ]}
             />
             <motion.p
-              className="hero-subtitle"
+              className="text-[1.05rem] text-text-muted mb-8"
               variants={fadeInUp}
               initial="hidden"
               animate="visible"
@@ -143,14 +152,14 @@ export default function HeroSection() {
           </div>
 
           <motion.div
-            className="hero-media"
+            className="grid grid-cols-[1.2fr_0.85fr] gap-5 max-[480px]:gap-3 items-center"
             variants={staggerContainer(0.14, 0.15)}
             initial="hidden"
             animate="visible"
           >
             <Parallax offset={14}>
               <motion.div
-                className="hero-card hero-card--primary"
+                className="aspect-[4/4.4] rounded-3xl max-[480px]:rounded-2xl overflow-hidden shadow-[0_18px_36px_-12px_rgba(11,44,85,0.16)] bg-white transition-shadow duration-250 hover:shadow-[0_24px_44px_-12px_rgba(11,44,85,0.22)] [&_img]:w-full [&_img]:h-full [&_img]:object-cover"
                 variants={scaleIn}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.22, ease: EASE_OUT }}
@@ -165,7 +174,7 @@ export default function HeroSection() {
             </Parallax>
             <Parallax offset={26}>
               <motion.div
-                className="hero-card hero-card--secondary"
+                className="aspect-[3/3.8] rounded-3xl max-[480px]:rounded-2xl overflow-hidden shadow-[0_18px_36px_-12px_rgba(11,44,85,0.16)] bg-white transition-shadow duration-250 hover:shadow-[0_24px_44px_-12px_rgba(11,44,85,0.22)] [&_img]:w-full [&_img]:h-full [&_img]:object-cover"
                 variants={scaleIn}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.22, ease: EASE_OUT }}

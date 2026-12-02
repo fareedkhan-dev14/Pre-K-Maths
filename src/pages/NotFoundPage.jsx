@@ -9,20 +9,22 @@ export default function NotFoundPage() {
   useDocumentTitle('Page Not Found');
 
   return (
-    <section className="hero">
+    <section className="bg-hero-bg py-24 px-6 text-center">
       <AnimatedLines
         as="h1"
+        className="text-[clamp(1.95rem,4.3vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-navy mb-4"
         immediate
         lines={['404 - Page Not Found']}
       />
       <AnimatedText
         as="p"
+        className="text-text-muted text-[1.05rem] mb-8"
         immediate
         text="The page you are looking for does not exist."
         delay={0.12}
       />
       <motion.div
-        className="hero-actions"
+        className="flex justify-center"
         variants={fadeInUp}
         initial="hidden"
         animate="visible"

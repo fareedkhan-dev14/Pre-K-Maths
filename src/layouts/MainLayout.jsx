@@ -9,9 +9,9 @@ export default function MainLayout() {
   const outlet = useOutlet();
 
   return (
-    <div className="app-shell">
+    <div className="flex flex-col min-h-screen overflow-x-clip">
       <Navbar />
-      <main className="app-main">
+      <main className="flex-1">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}

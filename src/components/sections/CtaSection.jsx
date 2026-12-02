@@ -12,30 +12,30 @@ import { VIEWPORT_CONFIG, fadeInUp } from '../../utils/animations';
 
 export default function CtaSection() {
   return (
-    <section className="section section-white cta-section">
-      <div className="container split-grid">
-        <div className="split-content">
-          <div className="cta-logo-wrap">
+    <section className="py-[5.5rem] max-[720px]:py-14 bg-white">
+      <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4 grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10">
+        <div className="min-w-0">
+          <div className="mb-5">
             <AnimatedImage
               src={logoImg}
               alt="Pre-K Math Logo"
-              className="cta-logo-img"
+              className="h-12 w-auto object-contain"
             />
           </div>
           <AnimatedLines
             as="h2"
-            className="cta-title"
+            className="text-[clamp(1.85rem,4.3vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-navy mb-4"
             stagger={0.08}
             lines={[
               "Let's Make",
               'Every Little',
-              <span key="accent" className="text-accent">Math Moment</span>,
+              <span key="accent" className="text-brand-blue">Math Moment</span>,
               'Count!',
             ]}
           />
           <AnimatedText
             as="p"
-            className="section-body"
+            className="text-text-muted text-base max-w-[460px] max-[960px]:max-w-full mb-7"
             text="Be a part of a joyful, stress-free early math journey."
             stagger={0.025}
             delay={0.1}
@@ -50,12 +50,12 @@ export default function CtaSection() {
           </motion.div>
         </div>
 
-        <div className="split-media">
+        <div className="min-w-0">
           <Parallax offset={20}>
             <AnimatedImage
               src={threeKidsImg}
               alt="Three smiling children playing with math blocks and an abacus"
-              className="illustration-img"
+              className="w-full max-w-[460px] mx-0 ml-auto max-[960px]:mx-auto rounded-3xl object-contain"
             />
           </Parallax>
         </div>

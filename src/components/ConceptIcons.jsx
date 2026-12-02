@@ -28,7 +28,7 @@ export default function ConceptIcon({ iconKey }) {
     <AnimatedImage
       src={icon.src}
       alt={icon.alt}
-      className="concept-img"
+      className="max-w-full max-h-full w-auto h-auto object-contain"
     />
   );
 }

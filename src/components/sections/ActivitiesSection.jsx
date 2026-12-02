@@ -86,22 +86,22 @@ export default function ActivitiesSection() {
   }, []);
 
   return (
-    <section id="activities" className="section section-white">
-      <div className="container">
-        <div className="split-grid activities-top">
-          <div className="split-media">
+    <section id="activities" className="py-[5.5rem] max-[720px]:py-14 bg-white">
+      <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4">
+        <div className="grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10 mb-16 max-[720px]:mb-10">
+          <div className="min-w-0">
             <Parallax offset={20}>
               <AnimatedImage
                 src={learningActivitiesImg}
                 alt="Two smiling children building a colorful tower of math blocks"
-                className="illustration-img"
+                className="w-full max-w-[460px] mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
               />
             </Parallax>
           </div>
 
-          <div className="split-content">
+          <div className="min-w-0">
             <motion.span
-              className="eyebrow"
+              className="inline-block font-rounded text-[16px] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
               variants={fadeInUp}
               initial="hidden"
               whileInView="visible"
@@ -111,12 +111,12 @@ export default function ActivitiesSection() {
             </motion.span>
             <AnimatedLines
               as="h2"
-              className="section-heading"
+              className="text-[clamp(1.85rem,4.3vw,3.3rem)] font-semibold leading-[1.12] text-navy mb-4 tracking-[-0.015em]"
               lines={['Learning Math Has', 'Never Been This Fun!']}
             />
             <AnimatedText
               as="p"
-              className="section-body"
+              className="text-text-muted text-base max-w-[460px] max-[960px]:max-w-full"
               text="Engaging, hands-on activities designed to make every math moment playful, visual, and memorable for young learners."
               stagger={0.022}
               delay={0.08}
@@ -124,12 +124,12 @@ export default function ActivitiesSection() {
           </div>
         </div>
 
-        <div className="split-grid activities-bottom">
-          <div className="features-list">
+        <div className="grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10">
+          <div className="flex flex-col max-w-[420px] max-[960px]:max-w-full w-full font-helvetica">
             {ACTIVITY_FEATURES.map((item, idx) => (
               <motion.div
                 key={item.num}
-                className="feature-row"
+                className="flex items-center gap-5 max-[480px]:gap-[0.9rem] py-[1.1rem] max-[480px]:py-[0.95rem] border-b border-[#e9eff7] transition-[transform,border-color] duration-200 hover:translate-x-1 hover:border-b-[#c7dbf4]"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_CONFIG}
@@ -139,14 +139,21 @@ export default function ActivitiesSection() {
                   ease: EASE_OUT,
                 }}
               >
-                <span className="feature-num">{item.num}</span>
-                <span className="feature-text">{item.text}</span>
+                <span className="text-[18px] max-[480px]:text-base font-semibold text-brand-blue min-w-6">
+                  {item.num}
+                </span>
+                <span className="text-[18px] max-[480px]:text-base font-semibold text-navy">
+                  {item.text}
+                </span>
               </motion.div>
             ))}
           </div>
 
-          <Parallax offset={18} className="app-mockup-stage">
-            <div className="screen-preview screen-preview--front">
+          <Parallax
+            offset={18}
+            className="relative flex items-start justify-end max-[960px]:justify-center min-w-0"
+          >
+            <div className="rounded-2xl object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[clamp(320px,95vw,440px)] max-[720px]:max-h-[440px] aspect-[272/578] w-auto max-w-full relative z-[2] border border-[#e2e8f0] bg-white shadow-[0_18px_38px_-14px_rgba(11,44,85,0.16)] overflow-hidden shrink-0">
               {SCREEN_PAIRS.map((pair, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev =
@@ -159,7 +166,7 @@ export default function ActivitiesSection() {
                     src={pair.front.src}
                     alt={pair.front.alt}
                     aria-hidden={!isActive}
-                    className="screen-preview-img"
+                    className="absolute inset-0 w-full h-full object-contain block pointer-events-none"
                     initial={false}
                     animate={
                       isActive
@@ -187,7 +194,7 @@ export default function ActivitiesSection() {
                 );
               })}
             </div>
-            <div className="screen-preview screen-preview--back">
+            <div className="object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:hidden aspect-[396/605] w-auto max-w-full ml-[clamp(-144px,-11vw,-72px)] relative z-[1] bg-transparent border-0 rounded-none shadow-none shrink-0">
               {SCREEN_PAIRS.map((pair, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev =
@@ -200,7 +207,7 @@ export default function ActivitiesSection() {
                     src={pair.back.src}
                     alt={pair.back.alt}
                     aria-hidden={!isActive}
-                    className="screen-preview-img"
+                    className="absolute inset-0 w-full h-full object-contain block pointer-events-none"
                     initial={false}
                     animate={
                       isActive
