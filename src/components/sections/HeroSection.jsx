@@ -1,48 +1,57 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
-} from "framer-motion";
-import { Check, ChevronDown } from "lucide-react";
-import StoreBadges from "../StoreBadges";
-import { AnimatedLines, Parallax } from "../ScrollReveal";
-import heroBanner1 from "../../assets/images/hero-banner1.png";
-import heroBanner2 from "../../assets/images/hero-banner2.png";
+} from 'framer-motion';
+import { Check, ChevronDown } from 'lucide-react';
+import StoreBadges from '../StoreBadges';
+import { AnimatedLines } from '../ScrollReveal';
+import { useApp } from '../../context/AppContext';
+import { LANGUAGES } from '../../data/translations';
+import heroBanner1 from '../../assets/images/hero-banner1.png';
+import heroBanner2 from '../../assets/images/hero-banner2.png';
 import {
   EASE_OUT,
   dropdownMenu,
   fadeInUp,
-  scaleIn,
-  staggerContainer,
-} from "../../utils/animations";
+} from '../../utils/animations';
 
-const LANGUAGES = ["English", "Spanish", "French", "Arabic"];
+// The banner PNGs ship with transparent rounded corners (40px at their
+// native size). The card's clip and shadow must follow that exact curve,
+// otherwise the page background shows as pale wedges at the corners. A
+// percentage radius keeps it matched while the cards animate between sizes.
+const BAKED_CORNER_RADIUS = 40;
+const cornerRadius = (width, height) =>
+  `${((BAKED_CORNER_RADIUS / width) * 100).toFixed(2)}% / ${((BAKED_CORNER_RADIUS / height) * 100).toFixed(2)}%`;
 
 const HERO_SLIDES = [
   {
     src: heroBanner1,
-    alt: "Child playing interactive Pre-K Math games on a tablet",
+    radius: cornerRadius(322, 432),
   },
   {
     src: heroBanner2,
-    alt: "Pre-K Math mobile application preview on smartphone",
+    radius: cornerRadius(269, 360),
   },
 ];
 
 export default function HeroSection() {
-  const [selectedLang, setSelectedLang] = useState("English");
+  const { selectedLang, setSelectedLang, isRtl, t } = useApp();
   const [langOpen, setLangOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const dropdownRef = useRef(null);
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
+  const currentLangObj =
+    LANGUAGES.find((l) => l.id === selectedLang) || LANGUAGES[0];
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end start"],
+    offset: ['start start', 'end start'],
   });
   const shapeY = useTransform(
     scrollYProgress,
@@ -56,8 +65,8 @@ export default function HeroSection() {
         setLangOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
   useEffect(() => {
@@ -67,19 +76,17 @@ export default function HeroSection() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const primarySlide = HERO_SLIDES[activeSlide];
-  const secondarySlide = HERO_SLIDES[(activeSlide + 1) % HERO_SLIDES.length];
   const nextSlide = () =>
     setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
 
   return (
     <section
       id="home"
-      className="relative bg-hero-bg pt-6 pb-20 max-[480px]:pb-14 overflow-hidden"
+      className="relative bg-hero-bg pt-6 rtl:pt-2 pb-20 rtl:pb-12 max-[480px]:pb-14 overflow-hidden"
       ref={sectionRef}
     >
       <motion.div
-        className="absolute -top-[50px] -right-[45px] w-[clamp(180px,32vw,353px)] h-[clamp(180px,32vw,353px)] rounded-full bg-[#dfecfa] pointer-events-none"
+        className="absolute -top-[50px] -end-[45px] w-[clamp(180px,32vw,353px)] h-[clamp(180px,32vw,353px)] rounded-full bg-[#dfecfa] pointer-events-none"
         aria-hidden="true"
         style={{ y: shapeY }}
         initial={{ opacity: 0, scale: 0.85 }}
@@ -87,7 +94,7 @@ export default function HeroSection() {
         transition={{ duration: 0.75, ease: EASE_OUT }}
       />
       <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4">
-        <div className="flex justify-end mb-6">
+        <div className="flex justify-end mb-6 rtl:mb-1">
           <div className="relative" ref={dropdownRef}>
             <motion.button
               type="button"
@@ -95,44 +102,47 @@ export default function HeroSection() {
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
+              aria-label={t.hero.selectLangAria}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.16, ease: EASE_OUT }}
             >
-              <span>{selectedLang}</span>
+              <span>{currentLangObj.nativeLabel}</span>
               <ChevronDown
                 size={14}
-                className={`transition-transform duration-150 ${langOpen ? "rotate-180" : ""}`}
+                className={`transition-transform duration-150 ${langOpen ? 'rotate-180' : ''}`}
               />
             </motion.button>
 
             <AnimatePresence>
               {langOpen && (
                 <motion.ul
-                  className="absolute top-[calc(100%+0.4rem)] right-0 min-w-[140px] list-none bg-white border border-border-brand rounded-xl p-[0.35rem] shadow-[0_12px_24px_-8px_rgba(0,49,94,0.15)] z-20"
+                  className="absolute top-[calc(100%+0.4rem)] end-0 min-w-[160px] list-none bg-white border border-border-brand rounded-xl p-[0.35rem] shadow-[0_12px_24px_-8px_rgba(0,49,94,0.15)] z-20"
                   role="listbox"
-                  aria-label="Select language"
+                  aria-label={t.hero.selectLangAria}
                   variants={dropdownMenu}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                 >
                   {LANGUAGES.map((lang) => (
-                    <li key={lang}>
+                    <li key={lang.id}>
                       <button
                         type="button"
-                        className={`flex items-center justify-between w-full py-[0.45rem] px-[0.65rem] border-0 rounded-lg bg-transparent text-[0.82rem] cursor-pointer text-left hover:bg-hero-bg ${
-                          selectedLang === lang
-                            ? "text-brand-blue font-semibold bg-[#eff6ff]"
-                            : "text-navy font-medium"
+                        className={`flex items-center justify-between w-full py-[0.45rem] px-[0.65rem] border-0 rounded-lg bg-transparent text-[0.82rem] cursor-pointer text-start hover:bg-hero-bg ${
+                          selectedLang === lang.id
+                            ? 'text-brand-blue font-semibold bg-[#eff6ff]'
+                            : 'text-navy font-medium'
                         }`}
                         onClick={() => {
-                          setSelectedLang(lang);
+                          setSelectedLang(lang.id);
                           setLangOpen(false);
                         }}
                       >
-                        <span>{lang}</span>
-                        {selectedLang === lang && <Check size={14} />}
+                        <span>
+                          {lang.id === 'Urdu' ? 'اردو (Urdu)' : lang.label}
+                        </span>
+                        {selectedLang === lang.id && <Check size={14} />}
                       </button>
                     </li>
                   ))}
@@ -145,25 +155,28 @@ export default function HeroSection() {
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] max-[960px]:grid-cols-1 items-center gap-12 max-[960px]:gap-10 relative z-[1]">
           <div className="min-w-0">
             <AnimatedLines
+              key={selectedLang}
               as="h1"
-              className="text-[clamp(1.95rem,4.3vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-navy mb-[1.1rem]"
+              className="text-[clamp(1.95rem,4.3vw,3.3rem)] rtl:text-[clamp(2rem,3.6vw,2.875rem)] font-semibold rtl:font-bold leading-[1.12] rtl:leading-[2.05] tracking-[-0.015em] text-navy mb-[1.1rem] rtl:mb-2"
               stagger={0.16}
               lines={[
-                "Little Steps,",
+                t.hero.line1,
                 <span key="accent" className="text-brand-blue">
-                  Big Math
+                  {t.hero.line2Accent}
                 </span>,
-                "Adventures!",
+                t.hero.line3,
               ]}
             />
             <motion.p
-              className="font-helvetica text-[1.05rem] font-normal text-text-muted mb-8"
+              className="font-helvetica text-[1.05rem] rtl:text-[1.125rem] rtl:leading-[1.9] font-normal text-text-muted mb-8 rtl:mb-6"
               variants={fadeInUp}
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.42, duration: 0.9, ease: EASE_OUT }}
             >
-              Playful math for preschoolers aged <strong>3 – 5</strong>.
+              {t.hero.subtitlePrefix}
+              <strong>{t.hero.subtitleAge}</strong>
+              {t.hero.subtitleSuffix}
             </motion.p>
             <motion.div
               variants={fadeInUp}
@@ -187,18 +200,25 @@ export default function HeroSection() {
               return (
                 <motion.div
                   key={slide.src}
-                  className="absolute rounded-3xl max-[480px]:rounded-2xl overflow-hidden cursor-pointer will-change-transform"
+                  className="absolute isolate overflow-hidden cursor-pointer will-change-transform"
+                  style={{ borderRadius: slide.radius }}
                   initial={false}
                   animate={{
-                    left: isFront ? "0%" : "60%",
-                    top: isFront ? "0%" : "13.5%",
-                    width: isFront ? "55%" : "40%",
-                    height: isFront ? "100%" : "73%",
+                    left: isRtl
+                      ? isFront
+                        ? '45%'
+                        : '0%'
+                      : isFront
+                      ? '0%'
+                      : '60%',
+                    top: isFront ? '0%' : '13.5%',
+                    width: isFront ? '55%' : '40%',
+                    height: isFront ? '100%' : '73%',
                     scale: isFront ? 1 : 0.96,
                     zIndex: isFront ? 2 : 1,
                     boxShadow: isFront
-                      ? "0 22px 42px -12px rgba(11, 44, 85, 0.2)"
-                      : "0 14px 28px -12px rgba(11, 44, 85, 0.14)",
+                      ? '0 22px 42px -12px rgba(11, 44, 85, 0.2)'
+                      : '0 14px 28px -12px rgba(11, 44, 85, 0.14)',
                   }}
                   whileHover={{ y: -4 }}
                   transition={{
@@ -210,7 +230,7 @@ export default function HeroSection() {
                 >
                   <img
                     src={slide.src}
-                    alt={slide.alt}
+                    alt={t.hero.slidesAlt[idx]}
                     className="block w-full h-full object-cover select-none"
                     draggable={false}
                   />

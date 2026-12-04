@@ -9,7 +9,7 @@ import screen3Img from '../../assets/images/screen-3.png';
 import screen3TiltedImg from '../../assets/images/screen-3-tilted.png';
 import screen4Img from '../../assets/images/screen-4.png';
 import screen4TiltedImg from '../../assets/images/screen-4-tilted.png';
-import { ACTIVITY_FEATURES } from '../../data/landingData';
+import { useApp } from '../../context/AppContext';
 import {
   AnimatedImage,
   AnimatedLines,
@@ -26,54 +26,57 @@ const SCREEN_PAIRS = [
   {
     front: {
       src: screen1Img,
-      alt: 'Pre-K Math activities list screen',
+      altKey: 'list',
       key: 'screen-1-front',
     },
     back: {
       src: screen2Img,
-      alt: 'Pre-K Math interactive quiz screen',
+      altKey: 'quiz',
       key: 'screen-2-back',
     },
   },
   {
     front: {
       src: screen2StraightImg,
-      alt: 'Pre-K Math interactive quiz screen',
+      altKey: 'quiz',
       key: 'screen-2-front',
     },
     back: {
       src: screen3TiltedImg,
-      alt: 'Pre-K Math shapes quiz screen',
+      altKey: 'shapes',
       key: 'screen-3-back',
     },
   },
   {
     front: {
       src: screen3Img,
-      alt: 'Pre-K Math shapes quiz screen',
+      altKey: 'shapes',
       key: 'screen-3-front',
     },
     back: {
       src: screen4TiltedImg,
-      alt: 'Pre-K Math answer hints screen',
+      altKey: 'hints',
       key: 'screen-4-back',
     },
   },
   {
     front: {
       src: screen4Img,
-      alt: 'Pre-K Math answer hints screen',
+      altKey: 'hints',
       key: 'screen-4-front',
     },
     back: {
       src: screen1TiltedImg,
-      alt: 'Pre-K Math activities list screen',
+      altKey: 'list',
       key: 'screen-1-back',
     },
   },
 ];
 
 export default function ActivitiesSection() {
+  const { selectedLang, isRtl, t } = useApp();
+  // In Urdu the tilted back screen sits on the left, so motion is mirrored.
+  const dir = isRtl ? -1 : 1;
   const [activeIndex, setActiveIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 
@@ -86,38 +89,39 @@ export default function ActivitiesSection() {
   }, []);
 
   return (
-    <section id="activities" className="py-[5.5rem] max-[720px]:py-14 bg-white">
+    <section id="activities" className="py-[5.5rem] max-[720px]:py-14 rtl:min-[961px]:pt-[6.1rem] rtl:min-[961px]:pb-[6.5rem] bg-white">
       <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4">
-        <div className="grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10 mb-16 max-[720px]:mb-10">
-          <div className="min-w-0">
+        <div className="grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10 mb-16 max-[720px]:mb-10 rtl:min-[961px]:mb-[6.6rem]">
+          <div className="min-w-0 max-[960px]:order-last">
             <Parallax offset={20}>
               <AnimatedImage
                 src={learningActivitiesImg}
-                alt="Two smiling children building a colorful tower of math blocks"
-                className="w-full max-w-[380px] max-[960px]:max-w-[340px] max-[480px]:max-w-[280px] aspect-square mx-0 mr-auto max-[960px]:mx-auto rounded-3xl object-contain"
+                alt={t.activities.imageAlt}
+                className="w-full max-w-[380px] max-[960px]:max-w-[340px] max-[480px]:max-w-[280px] aspect-square mx-0 me-auto max-[960px]:mx-auto rounded-3xl object-contain"
               />
             </Parallax>
           </div>
 
-          <div className="min-w-0 max-w-[460px] max-[960px]:max-w-full w-full ml-auto max-[960px]:ml-0">
+          <div className="min-w-0 max-w-[460px] max-[960px]:max-w-full w-full ms-auto max-[960px]:ms-0">
             <motion.span
-              className="inline-block font-rounded text-[16px] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
+              className="inline-block font-rounded text-[16px] rtl:text-[20px] rtl:leading-[1.9] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
               variants={fadeInUp}
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_CONFIG}
             >
-              INTERACTIVE LEARNING ACTIVITIES
+              {t.activities.eyebrow}
             </motion.span>
             <AnimatedLines
+              key={selectedLang}
               as="h2"
-              className="text-[clamp(1.85rem,4.3vw,3.3rem)] font-semibold leading-[1.12] text-navy mb-4 tracking-[-0.015em]"
-              lines={['Learning Math Has', 'Never Been This Fun!']}
+              className="text-[clamp(1.85rem,4.3vw,3.3rem)] rtl:text-[clamp(1.75rem,3.6vw,2.875rem)] font-semibold rtl:font-bold leading-[1.12] rtl:leading-[1.6] text-navy mb-4 rtl:mt-3 tracking-[-0.015em]"
+              lines={t.activities.headingLines}
             />
             <AnimatedText
               as="p"
-              className="font-helvetica font-normal text-text-muted text-base max-w-[460px] max-[960px]:max-w-full"
-              text="Look, count, match and choose — with friendly feedback after every answer."
+              className="font-helvetica font-normal text-text-muted text-base rtl:text-[1.125rem] rtl:leading-[1.9] max-w-[460px] max-[960px]:max-w-full"
+              text={t.activities.description}
               stagger={0.022}
               delay={0.08}
             />
@@ -126,10 +130,10 @@ export default function ActivitiesSection() {
 
         <div className="grid grid-cols-2 max-[960px]:grid-cols-1 items-center gap-14 max-[960px]:gap-10">
           <div className="flex flex-col max-w-[340px] max-[960px]:max-w-full w-full font-helvetica">
-            {ACTIVITY_FEATURES.map((item, idx) => (
+            {t.activities.features.map((item, idx) => (
               <motion.div
                 key={item.num}
-                className="flex items-center gap-5 max-[480px]:gap-[0.9rem] py-[1.1rem] max-[480px]:py-[0.95rem] border-b border-[#e9eff7] transition-[transform,border-color] duration-200 hover:translate-x-1 hover:border-b-[#c7dbf4]"
+                className="flex items-center gap-5 rtl:gap-6 max-[480px]:gap-[0.9rem] py-[1.1rem] rtl:py-[0.8rem] max-[480px]:py-[0.95rem] rtl:ps-4 border-b border-[#e9eff7] rtl:border-[#dde3ea] rtl:first:border-t transition-[transform,border-color] duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:border-b-[#c7dbf4]"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_CONFIG}
@@ -139,10 +143,10 @@ export default function ActivitiesSection() {
                   ease: EASE_OUT,
                 }}
               >
-                <span className="text-[18px] max-[480px]:text-base font-semibold text-brand-blue min-w-6">
+                <span className="text-[18px] max-[480px]:text-base font-semibold rtl:font-jakarta rtl:font-bold text-brand-blue min-w-6">
                   {item.num}
                 </span>
-                <span className="text-[18px] max-[480px]:text-base font-semibold text-navy">
+                <span className="text-[18px] rtl:text-[1.3rem] rtl:leading-[1.9] max-[480px]:text-base rtl:max-[480px]:text-[1.1rem] font-semibold rtl:font-medium text-navy">
                   {item.text}
                 </span>
               </motion.div>
@@ -153,7 +157,7 @@ export default function ActivitiesSection() {
             offset={18}
             className="relative flex items-start justify-end max-[960px]:justify-center min-w-0"
           >
-            <div className="rounded-2xl object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[clamp(320px,95vw,440px)] max-[720px]:max-h-[440px] aspect-[272/578] w-auto max-w-full relative z-[2] border border-[#e2e8f0] bg-white shadow-[0_18px_38px_-14px_rgba(11,44,85,0.16)] overflow-hidden shrink-0">
+            <div className="rounded-2xl object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[min(440px,calc((100vw_-_2rem)*1.1))] aspect-[272/578] w-auto max-w-full relative z-[2] border border-[#e2e8f0] bg-white shadow-[0_18px_38px_-14px_rgba(11,44,85,0.16)] overflow-hidden shrink-0">
               {SCREEN_PAIRS.map((pair, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev =
@@ -164,7 +168,7 @@ export default function ActivitiesSection() {
                   <motion.img
                     key={pair.front.key}
                     src={pair.front.src}
-                    alt={pair.front.alt}
+                    alt={t.activities.screenAlts[pair.front.altKey]}
                     aria-hidden={!isActive}
                     className="absolute inset-0 w-full h-full object-contain block pointer-events-none"
                     initial={false}
@@ -172,18 +176,18 @@ export default function ActivitiesSection() {
                       isActive
                         ? { opacity: 1, x: 0, rotate: 0, scale: 1 }
                         : isPrev
-                          ? {
-                              opacity: 0,
-                              x: shouldReduceMotion ? 0 : -28,
-                              rotate: 0,
-                              scale: shouldReduceMotion ? 1 : 0.96,
-                            }
-                          : {
-                              opacity: 0,
-                              x: shouldReduceMotion ? 0 : 40,
-                              rotate: shouldReduceMotion ? 0 : 10,
-                              scale: shouldReduceMotion ? 1 : 0.96,
-                            }
+                        ? {
+                            opacity: 0,
+                            x: shouldReduceMotion ? 0 : -28 * dir,
+                            rotate: 0,
+                            scale: shouldReduceMotion ? 1 : 0.96,
+                          }
+                        : {
+                            opacity: 0,
+                            x: shouldReduceMotion ? 0 : 40 * dir,
+                            rotate: shouldReduceMotion ? 0 : 10 * dir,
+                            scale: shouldReduceMotion ? 1 : 0.96,
+                          }
                     }
                     transition={{
                       duration: isActive || isPrev ? (shouldReduceMotion ? 0.3 : 0.85) : 0,
@@ -194,7 +198,7 @@ export default function ActivitiesSection() {
                 );
               })}
             </div>
-            <div className="object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:hidden aspect-[396/605] w-auto max-w-full ml-[clamp(-144px,-11vw,-72px)] relative z-[1] bg-transparent border-0 rounded-none shadow-none shrink-0">
+            <div className="object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[min(440px,calc((100vw_-_2rem)*1.1))] aspect-[396/605] w-auto max-w-full ms-[clamp(-144px,-11vw,-72px)] max-[720px]:ms-[calc(min(440px,calc((100vw_-_2rem)*1.1))*-0.29)] rtl:-scale-x-100 relative z-[1] bg-transparent border-0 rounded-none shadow-none shrink-0">
               {SCREEN_PAIRS.map((pair, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev =
@@ -205,7 +209,7 @@ export default function ActivitiesSection() {
                   <motion.img
                     key={pair.back.key}
                     src={pair.back.src}
-                    alt={pair.back.alt}
+                    alt={t.activities.screenAlts[pair.back.altKey]}
                     aria-hidden={!isActive}
                     className="absolute inset-0 w-full h-full object-contain block pointer-events-none"
                     initial={false}
@@ -213,16 +217,16 @@ export default function ActivitiesSection() {
                       isActive
                         ? { opacity: 1, x: 0, scale: 1 }
                         : isPrev
-                          ? {
-                              opacity: 0,
-                              x: shouldReduceMotion ? 0 : 24,
-                              scale: shouldReduceMotion ? 1 : 0.96,
-                            }
-                          : {
-                              opacity: 0,
-                              x: shouldReduceMotion ? 0 : -36,
-                              scale: shouldReduceMotion ? 1 : 0.96,
-                            }
+                        ? {
+                            opacity: 0,
+                            x: shouldReduceMotion ? 0 : 24,
+                            scale: shouldReduceMotion ? 1 : 0.96,
+                          }
+                        : {
+                            opacity: 0,
+                            x: shouldReduceMotion ? 0 : -36,
+                            scale: shouldReduceMotion ? 1 : 0.96,
+                          }
                     }
                     transition={{
                       duration: isActive || isPrev ? (shouldReduceMotion ? 0.3 : 0.85) : 0,

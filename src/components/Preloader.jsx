@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import logoImg from '../assets/images/logo.png';
+import { useApp } from '../context/AppContext';
 
 const MIN_VISIBLE_MS = 400;
 const MAX_WAIT_MS = 4000;
 
 export default function Preloader() {
+  const { t } = useApp();
   const [isVisible, setIsVisible] = useState(true);
   const overlayRef = useRef(null);
   const logoWrapRef = useRef(null);
@@ -186,14 +188,14 @@ export default function Preloader() {
       className="fixed inset-0 z-[9999] grid place-items-center p-6 overflow-hidden bg-white"
       role="status"
       aria-live="polite"
-      aria-label="Loading Pre-K Math"
+      aria-label={t.preloaderLabel}
     >
       <div className="flex flex-col items-center justify-center gap-6">
         <div ref={logoWrapRef} className="opacity-0 will-change-[transform,opacity]">
           <img
             ref={logoRef}
             src={logoImg}
-            alt="Pre-K Math"
+            alt={t.appName}
             className="w-[clamp(124px,26vw,188px)] h-auto object-contain select-none [-webkit-user-drag:none] will-change-transform"
           />
         </div>
