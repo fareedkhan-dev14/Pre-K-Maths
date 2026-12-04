@@ -1,5 +1,12 @@
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from 'lucide-react';
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LocationIcon,
+  MailIcon,
+  PhoneIcon,
+  YoutubeIcon,
+} from './FooterIcons';
 import logoImg from '../assets/images/logo.png';
 import { useApp } from '../context/AppContext';
 import { AnimatedImage, AnimatedText } from './ScrollReveal';
@@ -27,13 +34,12 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const { t, isRtl } = useApp();
 
-  // Footer contact details: tel/WhatsApp links use the digits only.
+  // Footer contact details: the tel: link uses the digits only.
   const digits = (n) => n.replace(/\D/g, '');
   const contactItems = [
-    { key: 'email', Icon: Mail, label: t.footer.inquiriesLabel, value: t.footer.email, href: `mailto:${t.footer.email}` },
-    { key: 'mobile', Icon: Phone, label: t.footer.mobileLabel, value: t.footer.phone, href: `tel:+${digits(t.footer.phone)}` },
-    { key: 'whatsapp', Icon: MessageCircle, label: t.footer.whatsappLabel, value: t.footer.whatsapp, href: `https://wa.me/${digits(t.footer.whatsapp)}`, external: true },
-    { key: 'address', Icon: MapPin, label: t.footer.addressLabel, value: t.footer.address },
+    { key: 'email', Icon: MailIcon, label: t.footer.inquiriesLabel, value: t.footer.email, href: `mailto:${t.footer.email}` },
+    { key: 'mobile', Icon: PhoneIcon, label: t.footer.mobileLabel, value: t.footer.phone, href: `tel:+${digits(t.footer.phone)}` },
+    { key: 'address', Icon: LocationIcon, label: t.footer.addressLabel, value: t.footer.address },
   ];
 
   return (
@@ -84,7 +90,7 @@ export default function Footer() {
                   className={socialCircleClass}
                   {...socialMotion}
                 >
-                  <Facebook size={14} absoluteStrokeWidth strokeWidth={2} />
+                  <FacebookIcon size={15} />
                 </motion.a>
                 <motion.a
                   href="https://www.youtube.com/@sundarstem1600"
@@ -94,7 +100,7 @@ export default function Footer() {
                   className={socialCircleClass}
                   {...socialMotion}
                 >
-                  <Youtube size={14} absoluteStrokeWidth strokeWidth={2} />
+                  <YoutubeIcon size={16} />
                 </motion.a>
                 <motion.a
                   href="https://www.instagram.com/sundarstem/"
@@ -104,7 +110,7 @@ export default function Footer() {
                   className={socialCircleClass}
                   {...socialMotion}
                 >
-                  <Instagram size={14} absoluteStrokeWidth strokeWidth={2} />
+                  <InstagramIcon size={15} />
                 </motion.a>
               </div>
             </div>
@@ -157,7 +163,7 @@ export default function Footer() {
               {contactItems.map(({ key, Icon, label, value, href, external }) => (
                 <li key={key} className="flex items-start gap-[0.65rem] rtl:gap-3">
                   <span className="inline-flex items-center justify-center w-6 h-6 mt-0.5 rtl:mt-2 rounded-full bg-white text-navy shrink-0">
-                    <Icon size={12} absoluteStrokeWidth strokeWidth={2} />
+                    <Icon size={13} />
                   </span>
                   <span className="flex flex-col gap-0.5 rtl:gap-1 min-w-0">
                     <span className="font-semibold text-white rtl:text-[0.95rem] rtl:leading-[2]">{label}</span>
