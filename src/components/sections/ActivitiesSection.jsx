@@ -73,6 +73,12 @@ const SCREEN_PAIRS = [
   },
 ];
 
+// Mobile cards: "start" shows the current screen, "end" the next screen (straight versions).
+const MOBILE_CARDS = [
+  { key: 'mobile-start', side: 'start', shift: 0 },
+  { key: 'mobile-end', side: 'end', shift: 1 },
+];
+
 export default function ActivitiesSection() {
   const { selectedLang, isRtl, t } = useApp();
   // In Urdu the tilted back screen sits on the left, so motion is mirrored.
@@ -155,9 +161,9 @@ export default function ActivitiesSection() {
 
           <Parallax
             offset={18}
-            className="relative flex items-start justify-end max-[960px]:justify-center min-w-0"
+            className="relative flex items-start justify-end max-[960px]:justify-center max-[768px]:hidden min-w-0"
           >
-            <div className="rounded-2xl object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[min(440px,calc((100vw_-_2rem)*1.1))] aspect-[272/578] w-auto max-w-full relative z-[2] border border-[#e2e8f0] bg-white shadow-[0_18px_38px_-14px_rgba(11,44,85,0.16)] overflow-hidden shrink-0">
+            <div className="rounded-2xl object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[clamp(320px,95vw,440px)] max-[720px]:max-h-[440px] aspect-[272/578] w-auto max-w-full relative z-[2] border border-[#e2e8f0] bg-white shadow-[0_18px_38px_-14px_rgba(11,44,85,0.16)] overflow-hidden shrink-0">
               {SCREEN_PAIRS.map((pair, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev =
@@ -198,7 +204,7 @@ export default function ActivitiesSection() {
                 );
               })}
             </div>
-            <div className="object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[min(440px,calc((100vw_-_2rem)*1.1))] aspect-[396/605] w-auto max-w-full ms-[clamp(-144px,-11vw,-72px)] max-[720px]:ms-[calc(min(440px,calc((100vw_-_2rem)*1.1))*-0.29)] rtl:-scale-x-100 relative z-[1] bg-transparent border-0 rounded-none shadow-none shrink-0">
+            <div className="object-contain h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:hidden aspect-[396/605] w-auto max-w-full ms-[clamp(-144px,-11vw,-72px)] rtl:-scale-x-100 relative z-[1] bg-transparent border-0 rounded-none shadow-none shrink-0">
               {SCREEN_PAIRS.map((pair, idx) => {
                 const isActive = idx === activeIndex;
                 const isPrev =
@@ -238,6 +244,58 @@ export default function ActivitiesSection() {
               })}
             </div>
           </Parallax>
+
+          {/* Mobile (<768px): two matching phone cards fanned at -7deg / +7deg. */}
+          <div
+            className="hidden max-[768px]:block relative w-full mx-auto"
+            style={{ height: 'calc(min(190px, 40vw) * 2.125 * 1.1)' }}
+          >
+            {MOBILE_CARDS.map((card) => (
+              <div
+                key={card.key}
+                className="absolute top-1/2 left-1/2 rounded-2xl border border-[#e2e8f0] bg-white shadow-[0_22px_40px_-16px_rgba(11,44,85,0.28)] overflow-hidden"
+                style={{
+                  width: 'min(190px, 40vw)',
+                  aspectRatio: '272 / 578',
+                  zIndex: card.side === 'start' ? 2 : 1,
+                  transform: `translate(-50%, -50%) translateX(calc(min(190px, 40vw) * ${card.side === 'start' ? -0.36 * dir : 0.36 * dir})) rotate(${(card.side === 'start') === !isRtl ? -7 : 7}deg)`,
+                }}
+              >
+                {SCREEN_PAIRS.map((pair, idx) => {
+                  const isActive = idx === activeIndex;
+                  const isPrev =
+                    idx ===
+                    (activeIndex - 1 + SCREEN_PAIRS.length) % SCREEN_PAIRS.length;
+                  const screen = SCREEN_PAIRS[(idx + card.shift) % SCREEN_PAIRS.length].front;
+
+                  return (
+                    <motion.img
+                      key={`${card.key}-${screen.key}`}
+                      src={screen.src}
+                      alt={t.activities.screenAlts[screen.altKey]}
+                      aria-hidden={!isActive}
+                      className="absolute inset-0 w-full h-full object-contain block pointer-events-none"
+                      initial={false}
+                      animate={
+                        isActive
+                          ? { opacity: 1, x: 0, scale: 1 }
+                          : {
+                              opacity: 0,
+                              x: shouldReduceMotion ? 0 : (isPrev ? -28 : 40) * dir,
+                              scale: shouldReduceMotion ? 1 : 0.96,
+                            }
+                      }
+                      transition={{
+                        duration: isActive || isPrev ? (shouldReduceMotion ? 0.3 : 0.85) : 0,
+                        ease: EASE_OUT,
+                      }}
+                      style={{ zIndex: isActive ? 2 : isPrev ? 1 : 0 }}
+                    />
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
