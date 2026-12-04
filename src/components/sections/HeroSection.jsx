@@ -168,7 +168,7 @@ export default function HeroSection() {
               ]}
             />
             <motion.p
-              className="font-helvetica text-[1.05rem] rtl:text-[1.125rem] rtl:leading-[1.9] font-normal text-text-muted mb-8 rtl:mb-6"
+              className="font-helvetica text-[1.05rem] rtl:text-[1.125rem] rtl:leading-[2.25] font-normal text-text-muted mb-8 rtl:mb-6"
               variants={fadeInUp}
               initial="hidden"
               animate="visible"

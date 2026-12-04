@@ -22,7 +22,7 @@ export default function AboutSection() {
 
         <div className="min-w-0 max-w-[460px] max-[960px]:max-w-full w-full ms-auto max-[960px]:ms-0 rtl:min-[961px]:mb-[52px]">
           <motion.span
-            className="inline-block font-rounded text-[16px] rtl:text-[20px] rtl:leading-[1.9] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
+            className="inline-block font-rounded text-[16px] rtl:text-[20px] rtl:leading-[1.9] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3 rtl:mb-5"
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
@@ -32,13 +32,13 @@ export default function AboutSection() {
           </motion.span>
           <AnimatedText
             as="h2"
-            className="text-[clamp(1.85rem,4.3vw,3.3rem)] rtl:text-[clamp(1.75rem,3.6vw,2.875rem)] font-semibold rtl:font-bold leading-[1.12] rtl:leading-[1.6] rtl:max-w-[26rem] text-navy mb-4 rtl:mt-2.5 tracking-[-0.015em]"
+            className="text-[clamp(1.85rem,4.3vw,3.3rem)] rtl:text-[clamp(1.75rem,3.6vw,2.875rem)] font-semibold rtl:font-bold leading-[1.12] rtl:leading-[2.05] rtl:max-w-[26rem] text-navy mb-4 rtl:mb-8 rtl:mt-2.5 tracking-[-0.015em]"
             text={t.about.heading}
             stagger={0.04}
           />
           <AnimatedText
             as="p"
-            className="font-helvetica font-normal text-text-muted text-base rtl:text-[1.125rem] rtl:leading-[1.9] max-w-[460px] max-[960px]:max-w-full"
+            className="font-helvetica font-normal text-text-muted text-base rtl:text-[1.125rem] rtl:leading-[2.25] max-w-[460px] max-[960px]:max-w-full"
             text={t.about.description}
             stagger={0.022}
             delay={0.08}

@@ -69,7 +69,7 @@ export default function CurriculumSection() {
       <div className="w-full max-w-[1120px] mx-auto px-6 max-[480px]:px-4">
         <div className="text-center mb-12 rtl:min-[961px]:mb-6">
           <motion.span
-            className="inline-block font-rounded text-[16px] rtl:text-[20px] rtl:leading-[1.9] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3"
+            className="inline-block font-rounded text-[16px] rtl:text-[20px] rtl:leading-[1.9] font-normal tracking-[0.08em] uppercase text-brand-blue mb-3 rtl:mb-5"
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
@@ -79,13 +79,13 @@ export default function CurriculumSection() {
           </motion.span>
           <AnimatedText
             as="h2"
-            className="text-[clamp(1.85rem,4.3vw,3.3rem)] rtl:text-[clamp(1.75rem,3.6vw,2.875rem)] font-semibold rtl:font-bold leading-[1.12] rtl:leading-[1.6] max-w-[760px] rtl:max-w-none mx-auto text-navy mb-4 rtl:mt-3 rtl:min-[961px]:mt-6 tracking-[-0.015em]"
+            className="text-[clamp(1.85rem,4.3vw,3.3rem)] rtl:text-[clamp(1.75rem,3.6vw,2.875rem)] font-semibold rtl:font-bold leading-[1.12] rtl:leading-[2.05] max-w-[760px] rtl:max-w-none mx-auto text-navy mb-4 rtl:mb-8 rtl:mt-3 rtl:min-[961px]:mt-6 tracking-[-0.015em]"
             text={t.curriculum.heading}
             stagger={0.04}
           />
           <AnimatedText
             as="p"
-            className="max-w-[620px] mx-auto font-helvetica font-normal text-text-muted text-[0.975rem] rtl:text-[1.125rem] rtl:leading-[1.9]"
+            className="max-w-[620px] mx-auto font-helvetica font-normal text-text-muted text-[0.975rem] rtl:text-[1.125rem] rtl:leading-[2.25]"
             text={t.curriculum.description}
             stagger={0.022}
             delay={0.08}

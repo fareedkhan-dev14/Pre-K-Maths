@@ -50,7 +50,7 @@ export default function CtaSection() {
           />
           <AnimatedText
             as="p"
-            className="font-helvetica font-normal text-text-muted text-base rtl:text-[1.125rem] rtl:leading-[1.9] max-w-[460px] max-[960px]:max-w-full mb-7 rtl:mb-10"
+            className="font-helvetica font-normal text-text-muted text-base rtl:text-[1.125rem] rtl:leading-[2.25] max-w-[460px] max-[960px]:max-w-full mb-7 rtl:mb-10"
             text={t.cta.description}
             stagger={0.025}
             delay={0.1}
