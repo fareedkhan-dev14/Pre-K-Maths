@@ -304,8 +304,8 @@ export const APP_ACTIVITY_CARDS = [
 export const WHY_CHOOSE_ITEMS = [
   "A structured 28-week program",
   "Foundational number skills",
-  "Early arithmetic & logic operations",
+  "Early understanding of operations",
   "Shapes, colors, patterns & positions",
-  "Interactive & visual learning",
-  "An independent learning experience",
+  "Observation & logical thinking",
+  "An interactive learning experience",
 ];
