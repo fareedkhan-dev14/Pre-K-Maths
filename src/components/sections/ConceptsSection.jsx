@@ -51,7 +51,7 @@ export default function ConceptsSection() {
                 <span className="text-[16px] font-bold rtl:font-jakarta rtl:font-medium rtl:leading-normal text-brand-blue rtl:col-start-1 rtl:row-start-1">
                   {concept.id}
                 </span>
-                <div className="flex items-center justify-end rtl:items-start rtl:col-start-2 rtl:row-start-1 rtl:row-span-2 w-[172px] h-[104px] rtl:w-[150px] rtl:h-[100px] max-[1080px]:w-[150px] max-[1080px]:h-[90px] max-[960px]:w-[152px] max-[960px]:h-[92px] max-[720px]:w-[128px] max-[720px]:h-[78px] max-[480px]:w-[104px] max-[480px]:h-[64px]">
+                <div className="flex items-center justify-end rtl:col-start-2 rtl:row-start-1 rtl:row-span-2 w-[172px] h-[104px] max-[1080px]:w-[150px] max-[1080px]:h-[90px] max-[960px]:w-[152px] max-[960px]:h-[92px] max-[720px]:w-[128px] max-[720px]:h-[78px] max-[480px]:w-[104px] max-[480px]:h-[64px]">
                   <ConceptIcon iconKey={concept.iconKey} alt={concept.title} />
                 </div>
               </div>
