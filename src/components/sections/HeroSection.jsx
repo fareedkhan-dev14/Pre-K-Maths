@@ -98,7 +98,7 @@ export default function HeroSection() {
           <div className="relative" ref={dropdownRef}>
             <motion.button
               type="button"
-              className="inline-flex items-center gap-[0.4rem] py-[0.35rem] px-[0.8rem] rounded-full border border-border-brand bg-white text-navy text-[0.8rem] font-semibold cursor-pointer transition-colors duration-150 hover:border-brand-blue"
+              className="inline-flex items-center gap-[0.4rem] py-[0.35rem] px-[0.8rem] rounded-full border border-border-brand bg-white text-navy text-[0.8rem] font-buckin font-semibold cursor-pointer transition-colors duration-150 hover:border-brand-blue"
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
@@ -117,7 +117,7 @@ export default function HeroSection() {
             <AnimatePresence>
               {langOpen && (
                 <motion.ul
-                  className="absolute top-[calc(100%+0.4rem)] end-0 min-w-[160px] list-none bg-white border border-border-brand rounded-xl p-[0.35rem] shadow-[0_12px_24px_-8px_rgba(0,49,94,0.15)] z-20"
+                  className="absolute top-[calc(100%+0.4rem)] end-0 min-w-[160px] list-none font-buckin bg-white border border-border-brand rounded-xl p-[0.35rem] shadow-[0_12px_24px_-8px_rgba(0,49,94,0.15)] z-20"
                   role="listbox"
                   aria-label={t.hero.selectLangAria}
                   variants={dropdownMenu}

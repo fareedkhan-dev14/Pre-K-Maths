@@ -78,7 +78,7 @@ export default function Footer() {
               stagger={0.018}
             />
             <div className="mt-[1.35rem] rtl:mt-6">
-              <span className="block text-[0.9rem] rtl:text-[1.25rem] rtl:leading-[2] font-bold text-white mb-[0.65rem] rtl:mb-2">
+              <span className="block font-sans text-[18px] rtl:text-[1.25rem] rtl:leading-[2] font-normal rtl:font-bold text-white mb-[0.65rem] rtl:mb-2">
                 {t.footer.followUs}
               </span>
               <div className="flex gap-2.5">
