@@ -15,7 +15,7 @@ export default function AboutSection() {
             <AnimatedImage
               src={aboutImg1}
               alt={t.about.imageAlt}
-              className="w-full max-w-[380px] max-[960px]:max-w-[340px] max-[480px]:max-w-[280px] aspect-square mx-0 me-auto max-[960px]:mx-auto rounded-3xl object-contain"
+              className="block h-[clamp(320px,38vw,520px)] max-[960px]:h-[clamp(300px,55vw,460px)] max-[720px]:h-[clamp(280px,90vw,420px)] w-auto max-w-full aspect-[806/1080] mx-0 me-auto max-[960px]:mx-auto rounded-3xl object-contain"
             />
           </Parallax>
         </div>
