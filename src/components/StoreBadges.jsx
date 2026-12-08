@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { EASE_OUT } from '../utils/animations';
 
+const GOOGLE_PLAY_URL =
+  'https://play.google.com/store/apps/details?id=com.ilm.kids&pcampaignid=web_share';
+const APP_STORE_URL = 'https://apps.apple.com/us/app/pre-k-math-learning/id6759647141';
+
 const badgeMotion = {
   whileHover: { y: -2, scale: 1.02 },
   whileTap: { scale: 0.97 },
@@ -17,7 +21,9 @@ export default function StoreBadges() {
   return (
     <div className="flex flex-wrap gap-[0.85rem] rtl:gap-[1.1rem] rtl:flex-row-reverse rtl:justify-end max-[480px]:flex-col max-[480px]:items-center max-[480px]:gap-3 rtl:max-[480px]:flex-col rtl:max-[480px]:gap-3">
       <motion.a
-        href="#curriculum"
+        href={GOOGLE_PLAY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className={badgeClass}
         dir="ltr"
         aria-label={t.storeBadges.googlePlayAria}
@@ -40,7 +46,9 @@ export default function StoreBadges() {
       </motion.a>
 
       <motion.a
-        href="#curriculum"
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className={badgeClass}
         dir="ltr"
         aria-label={t.storeBadges.appStoreAria}
